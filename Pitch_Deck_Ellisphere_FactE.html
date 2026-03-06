@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ellisphere - Partenariat Facturation Électronique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slide { display: none; min-height: 100vh; }
+        .slide.active { display: flex; }
+        .gradient-primary { background: linear-gradient(135deg, #00858C 0%, #006B71 100%); }
+        .gradient-dark { background: linear-gradient(135deg, #1A1F36 0%, #0D1117 100%); }
+        .accent-bar { height: 4px; background: linear-gradient(90deg, #00858C 0%, #E91E8C 100%); }
+        @media print {
+            .slide { display: flex !important; page-break-after: always; }
+            .nav-controls { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <div class="nav-controls fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white rounded-full shadow-lg px-6 py-3 flex items-center gap-4 z-50">
+        <button onclick="prevSlide()" class="p-2 hover:bg-gray-100 rounded-full transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <span id="slideCounter" class="text-sm font-medium text-gray-600">1 / 8</span>
+        <button onclick="nextSlide()" class="p-2 hover:bg-gray-100 rounded-full transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+
+    <!-- SLIDE 1: Titre -->
+    <div class="slide active gradient-dark flex-col justify-center items-center text-white p-12" id="slide-1">
+        <div class="accent-bar w-full absolute top-0 left-0"></div>
+        <div class="max-w-4xl text-center">
+            <h1 class="text-5xl font-bold mb-4">Partenariat Data</h1>
+            <h2 class="text-3xl text-teal-400 mb-8">pour la Facturation Électronique</h2>
+            <p class="text-gray-400 text-lg mb-12">Fiabilisation des données • Maîtrise du risque • Conformité garantie</p>
+            <div class="mt-16">
+                <span class="text-2xl font-bold text-teal-500">ellisphere</span>
+                <p class="text-sm text-gray-500 mt-2">Acteur de référence en information B2B depuis 130 ans</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Contexte -->
+    <div class="slide flex-col bg-gray-50 p-12" id="slide-2">
+        <div class="w-1 h-full bg-teal-600 absolute left-0 top-0"></div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 ml-4">Contexte : la facturation électronique obligatoire</h2>
+        
+        <!-- Timeline -->
+        <div class="flex items-center justify-center mb-12 ml-4">
+            <div class="relative flex items-center w-full max-w-3xl">
+                <div class="absolute h-1 bg-teal-600 w-full"></div>
+                <div class="flex justify-between w-full relative">
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 bg-teal-600 rounded-full z-10"></div>
+                        <span class="mt-2 font-bold text-sm">Sept. 2026</span>
+                        <span class="text-xs text-gray-500">Grandes entreprises</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 bg-teal-600 rounded-full z-10"></div>
+                        <span class="mt-2 font-bold text-sm">Sept. 2027</span>
+                        <span class="text-xs text-gray-500">ETI</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 bg-teal-600 rounded-full z-10"></div>
+                        <span class="mt-2 font-bold text-sm">Sept. 2028</span>
+                        <span class="text-xs text-gray-500">PME/TPE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chiffres clés -->
+        <h3 class="text-xl font-bold text-gray-800 mb-4 ml-4">Chiffres clés du marché</h3>
+        <div class="grid grid-cols-3 gap-6 ml-4 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="text-4xl font-bold text-teal-600">4M+</span>
+                <p class="text-gray-500 text-sm mt-2">entreprises concernées</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="text-4xl font-bold text-teal-600">2,5Mds</span>
+                <p class="text-gray-500 text-sm mt-2">factures B2B par an</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="text-4xl font-bold text-teal-600">90%</span>
+                <p class="text-gray-500 text-sm mt-2">de PME non préparées</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 text-white py-4 px-6 rounded-lg text-center ml-4">
+            <p class="font-semibold">La fiabilité des données devient un facteur critique de succès</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Les risques -->
+    <div class="slide flex-col bg-gray-50 p-12" id="slide-3">
+        <div class="w-1 h-full bg-pink-600 absolute left-0 top-0"></div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 ml-4">Les risques d'une donnée non fiabilisée</h2>
+        
+        <div class="grid grid-cols-2 gap-6 ml-4 flex-1">
+            <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-pink-600">
+                <span class="text-2xl text-pink-600 font-bold">✕</span>
+                <h3 class="font-bold text-lg mt-2">Rejets de factures</h3>
+                <p class="text-gray-500 text-sm mt-1">Administration fiscale ou plateformes PDP/OD</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-pink-600">
+                <span class="text-2xl text-pink-600 font-bold">✕</span>
+                <h3 class="font-bold text-lg mt-2">Erreurs d'identification</h3>
+                <p class="text-gray-500 text-sm mt-1">Retards de paiement et litiges commerciaux</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-pink-600">
+                <span class="text-2xl text-pink-600 font-bold">✕</span>
+                <h3 class="font-bold text-lg mt-2">Charge manuelle accrue</h3>
+                <p class="text-gray-500 text-sm mt-1">Coûts de correction et ressaisie</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-pink-600">
+                <span class="text-2xl text-pink-600 font-bold">✕</span>
+                <h3 class="font-bold text-lg mt-2">Risques fiscaux</h3>
+                <p class="text-gray-500 text-sm mt-1">Non-conformité et pénalités</p>
+            </div>
+        </div>
+
+        <div class="bg-pink-50 border border-pink-200 py-4 px-6 rounded-lg text-center mt-6 ml-4">
+            <p class="text-pink-700 italic">Impact estimé : jusqu'à 5% du CA peut être impacté par des dysfonctionnements de facturation</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Proposition de valeur -->
+    <div class="slide gradient-dark flex-col p-12 text-white" id="slide-4">
+        <h2 class="text-3xl font-bold mb-8">La proposition de valeur Ellisphere</h2>
+        
+        <div class="grid grid-cols-3 gap-6 flex-1">
+            <div class="bg-white text-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <div class="h-2 bg-teal-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-1">Fiabilisation</h3>
+                    <p class="text-teal-600 text-sm mb-4">des référentiels tiers</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Sirétisation automatisée</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Validation SIREN/SIRET/TVA</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> France & International</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Traitement en 48h</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-white text-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <div class="h-2 bg-teal-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-1">Valorisation</h3>
+                    <p class="text-teal-600 text-sm mb-4">des expériences de paiement</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Scoring de défaillance</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Retard moyen paiement</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Veille proc. collectives</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Programme D3 (XPP)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-white text-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <div class="h-2 bg-teal-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-1">Sécurisation</h3>
+                    <p class="text-teal-600 text-sm mb-4">des flux financiers</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Score risque de fraude</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Authentification IBAN</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Encours conseillé</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2">→</span> Alertes temps réel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Cercle vertueux -->
+    <div class="slide flex-col bg-gray-50 p-12" id="slide-5">
+        <div class="w-1 h-full bg-teal-600 absolute left-0 top-0"></div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 ml-4">Le cercle vertueux de la collaboration</h2>
+        
+        <div class="flex gap-8 flex-1 ml-4">
+            <!-- Process steps -->
+            <div class="flex-1 space-y-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold shrink-0">01</div>
+                    <div>
+                        <h4 class="font-bold">Contrôle pré-facturation</h4>
+                        <p class="text-sm text-gray-500">Validation SIRET, IBAN et risque avant émission</p>
+                    </div>
+                </div>
+                <div class="w-px h-6 bg-teal-600 ml-6"></div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold shrink-0">02</div>
+                    <div>
+                        <h4 class="font-bold">Émission sécurisée</h4>
+                        <p class="text-sm text-gray-500">Facturation conforme, zéro rejet administratif</p>
+                    </div>
+                </div>
+                <div class="w-px h-6 bg-teal-600 ml-6"></div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold shrink-0">03</div>
+                    <div>
+                        <h4 class="font-bold">Suivi post-facturation</h4>
+                        <p class="text-sm text-gray-500">Veille et alertes préventives de paiement</p>
+                    </div>
+                </div>
+                <div class="w-px h-6 bg-teal-600 ml-6"></div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold shrink-0">04</div>
+                    <div>
+                        <h4 class="font-bold">Retour d'expérience</h4>
+                        <p class="text-sm text-gray-500">Enrichissement via Programme D3</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Benefits box -->
+            <div class="w-80 bg-gray-800 text-white rounded-xl p-6">
+                <h3 class="font-bold text-lg mb-4">Bénéfices partenaires</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-2"><span>💰</span> Cash-flow clients protégé</li>
+                    <li class="flex items-center gap-2"><span>🤝</span> Fidélisation accrue</li>
+                    <li class="flex items-center gap-2"><span>✓</span> Conformité maximale</li>
+                    <li class="flex items-center gap-2"><span>🏆</span> Offre différenciante</li>
+                    <li class="flex items-center gap-2"><span>📈</span> Revenus récurrents</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Cas d'usage -->
+    <div class="slide flex-col bg-gray-50 p-12" id="slide-6">
+        <div class="w-1 h-full bg-emerald-500 absolute left-0 top-0"></div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 ml-4">Cas d'usage : intégration native</h2>
+        
+        <div class="grid grid-cols-2 gap-6 ml-4 mb-8">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="h-2 bg-teal-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg mb-4">Éditeur Comptable / ERP</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-teal-600 mr-2 font-bold">✓</span> Module vérification SIREN/SIRET intégré</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2 font-bold">✓</span> Classe de risque à la création facture</li>
+                        <li class="flex items-center"><span class="text-teal-600 mr-2 font-bold">✓</span> Alertes procédures collectives auto</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="h-2 bg-pink-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg mb-4">Fintech / Néobanque</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-pink-600 mr-2 font-bold">✓</span> Score fraude sur chaque transaction</li>
+                        <li class="flex items-center"><span class="text-pink-600 mr-2 font-bold">✓</span> Authentification IBAN temps réel</li>
+                        <li class="flex items-center"><span class="text-pink-600 mr-2 font-bold">✓</span> Indicateur solvabilité instantané</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-lg text-gray-800 mb-4 ml-4">Modes d'intégration flexibles</h3>
+        <div class="grid grid-cols-3 gap-4 ml-4">
+            <div class="bg-gray-800 text-white rounded-xl p-4 text-center">
+                <h4 class="font-bold">API REST</h4>
+                <p class="text-teal-400 text-sm">Temps réel, < 200ms</p>
+            </div>
+            <div class="bg-gray-800 text-white rounded-xl p-4 text-center">
+                <h4 class="font-bold">Batch</h4>
+                <p class="text-teal-400 text-sm">Traitement fichiers 48h</p>
+            </div>
+            <div class="bg-gray-800 text-white rounded-xl p-4 text-center">
+                <h4 class="font-bold">Marque blanche</h4>
+                <p class="text-teal-400 text-sm">Interface personnalisée</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: Pourquoi Ellisphere -->
+    <div class="slide flex-col bg-gray-50 p-12" id="slide-7">
+        <div class="w-1 h-full bg-teal-600 absolute left-0 top-0"></div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 ml-4">Pourquoi Ellisphere ?</h2>
+        
+        <div class="grid grid-cols-2 gap-6 ml-4 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6 flex items-center gap-4">
+                <span class="text-3xl font-bold text-teal-600">130 ans</span>
+                <span class="text-gray-600">d'expertise dans la donnée d'entreprise</span>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 flex items-center gap-4">
+                <span class="text-3xl font-bold text-teal-600">230M+</span>
+                <span class="text-gray-600">d'entités référencées monde</span>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 flex items-center gap-4">
+                <span class="text-3xl font-bold text-teal-600">30M</span>
+                <span class="text-gray-600">d'entreprises françaises</span>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 flex items-center gap-4">
+                <span class="text-3xl font-bold text-teal-600">100%</span>
+                <span class="text-gray-600">conformité RGPD, infrastructure souveraine</span>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-lg text-gray-800 mb-4 ml-4">Nos engagements partenaires</h3>
+        <div class="bg-gray-800 text-white rounded-xl p-6 ml-4 flex justify-around">
+            <div class="flex items-center gap-2"><span class="text-teal-400">✓</span> Accompagnement technique dédié</div>
+            <div class="flex items-center gap-2"><span class="text-teal-400">✓</span> SLA garantis contractuellement</div>
+            <div class="flex items-center gap-2"><span class="text-teal-400">✓</span> Modèle économique gagnant-gagnant</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: Contact -->
+    <div class="slide gradient-dark flex-col justify-center items-center text-white p-12" id="slide-8">
+        <div class="accent-bar w-full absolute top-0 left-0"></div>
+        <h2 class="text-4xl font-bold mb-12">Construisons ensemble</h2>
+        
+        <!-- Timeline -->
+        <div class="flex items-center justify-center gap-8 mb-12">
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center font-bold">S1</div>
+                <p class="text-sm mt-2 text-center max-w-[100px]">Atelier découverte</p>
+            </div>
+            <div class="w-16 h-0.5 bg-teal-600 border-dashed"></div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center font-bold">S2-3</div>
+                <p class="text-sm mt-2 text-center max-w-[100px]">POC technique</p>
+            </div>
+            <div class="w-16 h-0.5 bg-teal-600 border-dashed"></div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center font-bold">S4-6</div>
+                <p class="text-sm mt-2 text-center max-w-[100px]">Pilote</p>
+            </div>
+            <div class="w-16 h-0.5 bg-teal-600 border-dashed"></div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center font-bold">S7+</div>
+                <p class="text-sm mt-2 text-center max-w-[100px]">Go-live</p>
+            </div>
+        </div>
+
+        <!-- Contact card -->
+        <div class="bg-white text-gray-800 rounded-2xl shadow-xl p-8 text-center">
+            <h3 class="text-2xl font-bold">Stéphane Bauchet</h3>
+            <p class="text-teal-600 mb-4">Directeur Partenariats</p>
+            <p class="text-gray-500">stephane_bauchet@ellisphere.com</p>
+            <p class="text-gray-500">+33 6 07 62 85 08</p>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${n}`).classList.add('active');
+            document.getElementById('slideCounter').textContent = `${n} / ${totalSlides}`;
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch swipe
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+        document.addEventListener('touchend', e => {
+            const diff = touchStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+        });
+    </script>
+</body>
+</html>
